@@ -42,65 +42,30 @@ CPP:["Introduction to C++","Program structure and compilation","Variables and da
 CS:["Introduction to C# and .NET","Program structure and compilation","Variables and data types","Input and output","Operators and expressions","Conditional statements","Loops","Arrays and strings","Methods and parameters","Classes and objects","Constructors and object lifetime","Encapsulation and access modifiers","Inheritance","Polymorphism and abstraction","Interfaces","Collections and generics","Exception handling","File handling","LINQ","Delegates, events and async/await"]
 };
 const descriptions=[
-"Understand the core concepts, purpose and practical use of this topic in real programming projects.",
-"Learn the syntax, key rules and how this concept fits into a complete program.",
-"Explore common patterns, best practices and typical mistakes when using this feature.",
-"Practice the concept with small examples before using it in larger applications."
+ 'Understand the core concept, why it matters and where it is used in practical work.',
+ 'Learn the key syntax, steps and rules. Follow the example and identify each part.',
+ 'Apply the idea to a realistic task. Test different inputs and check the result.',
+ 'Review common mistakes and good practices before using the concept in a project.'
 ];
-const examples={
-C:[
-'#include <stdio.h>\nint main(void) {\n    printf("Hello, World!\\\\n");\n    return 0;\n}',
-'int age = 21;\nfloat price = 99.50f;\nchar grade = \'A\';\nconst int MAX = 100;',
-'int a = 10, b = 5;\nprintf("Sum: %d", a + b);\nprintf("Product: %d", a * b);',
-'if (marks >= 40) {\n    printf("Pass");\n} else {\n    printf("Try again");\n}',
-'for (int i = 1; i <= 5; i++) {\n    printf("%d\\\\n", i);\n}',
-'int add(int a, int b) {\n    return a + b;\n}',
-'int values[] = {10, 20, 30};\nfor (int i=0; i<3; i++)\n    printf("%d ", values[i]);',
-'int x = 10;\nint *ptr = &x;\nprintf("%d", *ptr);',
-'struct Student {\n    int id;\n    char grade;\n};',
-'FILE *fp = fopen("data.txt", "w");\nif (fp != NULL) {\n    fprintf(fp, "NCA Technical");\n    fclose(fp);\n}'
-],
-CPP:[
-'#include <iostream>\nint main() {\n    std::cout << "Hello, World!";\n    return 0;\n}',
-'int age = 21;\ndouble price = 99.50;\nbool active = true;',
-'int a=10, b=5;\nstd::cout << a+b;',
-'if (marks >= 40)\n    std::cout << "Pass";\nelse\n    std::cout << "Try again";',
-'for (int i=1; i<=5; i++)\n    std::cout << i << "\\\\n";',
-'int add(int a,int b) { return a+b; }',
-'std::vector<int> nums = {10,20,30};\nnums.push_back(40);',
-'int x=10;\nint* ptr=&x;\nstd::cout << *ptr;',
-'class Student {\npublic:\n    std::string name;\n    void show() { std::cout << name; }\n};',
-'auto values = std::make_unique<int>(42);\nstd::cout << *values;'
-],
-CS:[
-'using System;\nclass Program {\n    static void Main() {\n        Console.WriteLine("Hello, World!");\n    }\n}',
-'int age = 21;\ndouble price = 99.50;\nstring name = "Nil";',
-'int a=10, b=5;\nConsole.WriteLine(a+b);',
-'if (marks >= 40)\n    Console.WriteLine("Pass");\nelse\n    Console.WriteLine("Try again");',
-'for (int i=1; i<=5; i++)\n    Console.WriteLine(i);',
-'static int Add(int a,int b) { return a+b; }',
-'List<int> values = new() {10,20,30};\nvalues.Add(40);',
-'class Student {\n    public string Name { get; set; } = "";\n}',
-'try {\n    int n = int.Parse("abc");\n} catch (FormatException ex) {\n    Console.WriteLine(ex.Message);\n}',
-'var even = numbers.Where(n => n % 2 == 0);'
-]};
-const explanations={
-"Introduction to C":["C is a general-purpose procedural language.","The main function is the conventional entry point.","Compile source code before running the executable."],
-"Introduction to C++":["C++ supports procedural, object-oriented and generic programming.","iostream provides standard streams.","Use a modern compiler such as GCC, Clang or MSVC."],
-"Introduction to C# and .NET":["C# is a strongly typed, object-oriented language.","The .NET SDK builds and runs C# applications.","Console.WriteLine displays output."],
-"Pointers":["A pointer stores a memory address.","The & operator obtains an address.","The * operator dereferences a pointer."],
-"Classes and objects":["A class defines a type and its members.","An object is an instance of a class.","Access modifiers control visibility."],
-"LINQ":["LINQ means Language Integrated Query.","Where filters a sequence.","Select transforms each item."]
+const codeExamples={
+HTML:['<!doctype html>\n<html lang="en">\n<head><title>NCA Page</title></head>\n<body><h1>Hello, NCA!</h1></body>\n</html>','<main>\n  <section aria-labelledby="intro">\n    <h2 id="intro">Welcome</h2>\n    <p>Learn by building.</p>\n  </section>\n</main>','<form>\n  <label for="email">Email</label>\n  <input id="email" type="email" required>\n  <button>Join</button>\n</form>'],
+CSS:[':root { --brand: #20b99a; }\nbody { font-family: system-ui; margin: 0; }','.container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }','@media (max-width: 700px) { .container { grid-template-columns: 1fr; } }'],
+JS:['const greet = name => "Hello, " + name + "!";\nconsole.log(greet("NCA"));','const scores = [65, 80, 92];\nconst passed = scores.filter(score => score >= 70);','document.querySelector("#join").addEventListener("click", () => alert("Welcome to NCA!"));','async function loadData() {\n const response = await fetch("/api/lessons");\n if (!response.ok) throw new Error("Request failed");\n return response.json();\n}'],
+JAVA:['public class Main {\n public static void main(String[] args) {\n  System.out.println("Hello, NCA!");\n }\n}','List<Integer> marks = List.of(70, 82, 91);\nvar passed = marks.stream().filter(m -> m >= 75).toList();'],
+PYTHON:['def greet(name):\n    return f"Hello, {name}!"\n\nprint(greet("NCA"))','scores = [65, 80, 92]\npassed = [score for score in scores if score >= 70]\nprint(passed)','try:\n    amount = float(input("Amount: "))\nexcept ValueError:\n    print("Enter a valid number")'],
+DOTNET:['dotnet new webapi -n NcaLearningApi\ncd NcaLearningApi\ndotnet run','var builder = WebApplication.CreateBuilder(args);\nvar app = builder.Build();\napp.MapGet("/", () => "NCA API is running");\napp.Run();','builder.Services.AddScoped<ILessonService, LessonService>();'],
+PROMPTS:['Act as a patient programming tutor.\nExplain [TOPIC] for a beginner.\nGive a definition, example, common mistake and 3 practice questions.','Context: I prepare weekly MIS reports.\nTask: analyse the attached table.\nReturn key trends, anomalies and 3 actions.\nDo not invent missing data.','Review this answer for accuracy.\nSeparate verified facts from assumptions.\nList what needs checking and explain why.'],
+EXCEL:['=SUM(B2:B20)\n=AVERAGE(B2:B20)\n=COUNTIF(C2:C20,"Done")','=IF(D2>=100,"Achieved","Gap")','=XLOOKUP(A2,Employees[ID],Employees[Name],"Not found")','=FILTER(A2:D100,D2:D100="Open","No records")'],
+C:['#include <stdio.h>\nint main(void) { printf("Hello, NCA!\\n"); return 0; }','int score = 95;\nfloat price = 49.5f;\nchar grade = \'A\';','for (int i=1; i<=5; i++) printf("%d\\n", i);'],
+CPP:['#include <iostream>\nint main(){ std::cout << "Hello, NCA!"; }','std::vector<int> values{2,4,6};\nvalues.push_back(8);'],
+CS:['using System;\nConsole.WriteLine("Hello, NCA!");','var even = numbers.Where(n => n % 2 == 0);']
 };
-function codeFor(lang,i,title){
- const ex=examples[lang],idx=({C:[0,1,2,3,4,5,6,7,7,6,6,5,5,7,7,8,9,9,1,6],CPP:[0,1,2,3,3,4,5,6,7,8,8,8,8,8,8,5,6,6,9,9],CS:[0,1,2,3,3,4,6,6,5,7,7,7,7,7,7,6,8,9,9,9]})[lang][i];
- return ex[idx%ex.length];
-}
+function codeFor(lang,i){const arr=codeExamples[lang]||[];return arr.length?arr[i%arr.length]:"Create a small example that demonstrates this concept.";}
 function detail(lang,i){
- const title=rawTopics[lang][i],code=codeFor(lang,i,title);
- const generic=["Start by understanding the problem this feature solves.","Study the syntax and identify each keyword, symbol and expression.","Run small experiments and change the values to observe the result."];
- const points=explanations[title]||generic;
- return {title,code,points,desc:descriptions[i%4],task:`Practice: Create a small ${lang==="CS"?"C#":lang==="CPP"?"C++":"C"} program that demonstrates ${title.toLowerCase()}. Add comments, test at least three inputs, and handle invalid input where appropriate.`};
+ const title=rawTopics[lang][i], code=codeFor(lang,i);
+ const notes={HTML:["HTML describes the structure and meaning of web content.","Use semantic elements where possible.","Keep labels, headings and alternative text meaningful."],CSS:["CSS controls presentation and layout.","Prefer reusable classes and design tokens.","Test layouts at narrow and wide viewport sizes."],JS:["JavaScript adds behaviour and data handling to web pages.","Use const by default and let when reassignment is needed.","Handle errors and validate external data."],JAVA:["Java code runs on the Java Virtual Machine.","Classes organise state and behaviour.","Use collections and exceptions to write maintainable applications."],PYTHON:["Python emphasises readable syntax and a large standard library.","Use meaningful names and small reusable functions.","Validate input and handle expected exceptions."],DOTNET:[".NET provides the runtime, libraries and tools for application development.","ASP.NET Core supports APIs and web applications.","Use dependency injection, configuration and logging."],PROMPTS:["A useful prompt states the task, context, constraints and expected output.","Give examples when format or quality matters.","Check important outputs because AI can make mistakes."],EXCEL:["Use structured tables and clear field names for reliable analysis.","Choose formulas that are auditable and easy to maintain.","Validate results against known totals or sample records."]};
+ const points=notes[lang]||["Understand the purpose and syntax of this concept.","Follow the example and identify the important statements.","Practise with different values and handle invalid input where appropriate."];
+ return {title,code,points,desc:descriptions[i%4],task:"Practice: create a small exercise demonstrating "+title.toLowerCase()+". Use realistic sample data, test at least three cases, and write down the expected result."};
 }
 let progress=JSON.parse(localStorage.getItem("nca-academy-progress")||'{"C":[],"CPP":[],"CS":[]}');
 let quizStats=JSON.parse(localStorage.getItem("nca-academy-quiz")||'{"attempts":0,"correct":0}');
