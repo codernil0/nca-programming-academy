@@ -1,70 +1,173 @@
-# NCA TECHNICAL Customer & Admin Portal
-
-Full-stack starter application for NCA TECHNICAL Cyber Cafe & Digital Service Center.
-
-## Technology
-- Frontend: React 18 + Vite
-- Backend: Node.js + Express
-- Database: PostgreSQL
-- Authentication: JWT + bcrypt password hashing
-- Payments: Optional Razorpay order creation and signature verification
-
-## Included modules
-- Public service directory and contact information
-- Customer registration and login
-- Customer dashboard
-- Service request submission
-- Customer request status tracking
-- Admin dashboard with customer/request overview
-- Admin request status management
-- Optional Razorpay payment order and verification endpoints
-- WhatsApp support links, email support and click-to-call
-
-## Requirements
-- Node.js 18+
-- PostgreSQL 14+
-- npm
-
-## Setup
-1. Extract the ZIP.
-2. Open the project folder in VS Code.
-3. Create a PostgreSQL database named `nca_technical`.
-4. Copy `.env.example` to `.env` and update database credentials and a long random `JWT_SECRET`.
-5. Install dependencies:
-   ```bash
-   npm install
-   ```
-6. Initialize database:
-   ```bash
-   npm run db:init
-   ```
-7. Configure `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in `.env`. Use a strong password of at least 12 characters.
-8. Create the admin account:
-   ```bash
-   npm run admin:create
-   ```
-9. Start frontend and backend:
-   ```bash
-   npm run dev
-   ```
-10. Open `http://localhost:5173`.
-
-## Payment gateway setup
-Payments are disabled until Razorpay credentials are configured. Add your Razorpay Key ID and Key Secret to `.env`. Never expose the Key Secret in frontend code or commit `.env` to source control. Configure and verify Razorpay webhooks before accepting live payments; the included flow verifies checkout signatures but does not yet implement webhook reconciliation/refund handling. Test in Razorpay test mode first.
-
-## Deployment notes
-- Deploy the API and PostgreSQL database using a trusted hosting provider.
-- Deploy the Vite frontend as a static site.
-- Set `VITE_API_URL` at frontend build time to the deployed API base URL (for example `https://api.example.com/api`).
-- Set `CLIENT_ORIGIN` on the API to the exact deployed frontend origin.
-- Set `NODE_ENV=production`, a strong unique `JWT_SECRET`, and production database/payment credentials.
-- Serve everything over HTTPS.
-- Add automated database backups, monitoring, privacy policy, terms, and operational support procedures before public launch.
-
-## Important limitations and safety
-- This is a functional starter portal, not a fully audited production system.
-- Government services, Aadhaar updates, passport services, train/flight ticketing and certificate issuance are assisted through relevant official/authorized portals; this app does not directly submit those applications or issue tickets.
-- No document upload module is enabled in this starter. Add encrypted, access-controlled storage and retention rules before collecting identity documents.
-- Do not ask customers to share passwords, OTPs, Aadhaar OTPs, card PINs or banking credentials through this portal, WhatsApp or email.
-- Payment collection requires a merchant account and correct tax/refund/terms configuration.
-- Have the application security-reviewed before handling real customer data or payments.
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn C, C++ and C# programming with NCA Technical. Detailed lessons, code examples, quizzes and projects.">
+<meta name="theme-color" content="#0b1220">
+<title>NCA Technical | Programming Academy</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#17253a;--text:#edf4fc;--muted:#9aabc1;--line:#263750;--accent:#48d6b4;--accent2:#83aaff;--shadow:0 12px 35px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.top{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1220ed;backdrop-filter:blur(12px);z-index:10}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.5px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#5be0c0,#8ab1ff);color:#091524;display:grid;place-items:center;font-size:23px;font-weight:950}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:1px}.topright{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 120px)}aside{padding:22px 15px;border-right:1px solid var(--line)}.navlabel{font-size:10px;color:var(--muted);letter-spacing:1.5px;margin:12px 10px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{border:0;background:transparent;color:#b8c8dc;text-align:left;padding:11px 13px;border-radius:9px}.nav button:hover,.nav button.active{background:#173b49;color:var(--accent)}.sidebox,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px}.sidebox{padding:14px;margin-top:27px;font-size:13px}.sidebox p{color:var(--muted);margin:5px 0}.main{padding:28px;min-width:0}.view{display:none}.view.active{display:block}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--accent);font-weight:800}.hero{padding:30px;border-radius:18px;background:linear-gradient(115deg,#143447,#172442 65%,#272447);border:1px solid #31536b}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.12;margin:10px 0}.hero p{color:#c2d0df;max-width:650px}.muted{color:var(--muted)}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 28px}.stat{padding:17px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:27px;display:block;margin-top:5px}.courses{grid-template-columns:repeat(3,minmax(0,1fr))}.course{padding:19px;transition:.2s}.course:hover{transform:translateY(-3px);border-color:var(--accent)}.courseicon{font-size:28px;font-weight:900}.course h3{margin:8px 0 3px}.course p{color:var(--muted);font-size:13px;min-height:42px}.btn{border:0;background:var(--accent);color:#071c20;font-weight:800;border-radius:9px;padding:10px 15px}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--text)}.btn.small{padding:7px 10px;font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.progress{height:8px;background:#29394c;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#3ac5a5,#7ee1c5);border-radius:20px}.sectionhead{margin:27px 0 13px}.sectionhead h2{font-size:21px;margin:0}.coursepage{display:grid;grid-template-columns:290px minmax(0,1fr);gap:15px;margin-top:18px}.lessonlist{padding:12px;max-height:72vh;overflow:auto}.lessonitem{display:block;width:100%;text-align:left;border:0;border-radius:9px;background:transparent;color:var(--text);padding:10px;margin:2px 0}.lessonitem:hover,.lessonitem.selected{background:#1b3b4a}.lessonitem small{display:block;color:var(--muted);font-size:10px}.lessoncontent{padding:22px;min-width:0}.lessoncontent h2{margin:6px 0 12px;font-size:25px}.lessoncontent p{color:#c3d0df}.code{background:#07111e;color:#b6f1d9;padding:17px;border-radius:11px;overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.topicbox{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:14px;margin:14px 0}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);outline:none}.search:focus{border-color:var(--accent)}.quizopt{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text)}.quizopt:hover{border-color:var(--accent)}.quizopt.correct{border-color:#32cb91;background:#123d32}.quizopt.wrong{border-color:#e17d7d;background:#482a35}.footer{padding:20px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}a{color:var(--accent)}.field{padding:11px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);color:var(--text);width:100%}.hidden{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}.nav{flex-direction:row;overflow:auto}.nav button{white-space:nowrap}.navlabel,.sidebox{display:none}.main{padding:17px}.coursepage{grid-template-columns:1fr}.lessonlist{max-height:260px}.courses{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.top{padding:0 13px}.topright{display:none}.courses{grid-template-columns:1fr}.hero{padding:21px}.main{padding:13px}.lessoncontent{padding:15px}}
+</style>
+</head>
+<body><div class="app">
+<header class="top"><div class="brand"><div class="logo">N</div><div>NCA TECHNICAL<small>PROGRAMMING ACADEMY</small></div></div><div class="topright"><span>● Learning mode</span><span id="headerProgress">0% completed</span></div></header>
+<div class="layout"><aside>
+<div class="navlabel">LEARNING MENU</div><nav class="nav">
+<button class="active" data-view="dashboard">⌂ &nbsp; Dashboard</button><button data-view="courses">▤ &nbsp; Courses</button><button data-view="practice">⌨ &nbsp; Practice & quizzes</button><button data-view="projects">▣ &nbsp; Projects</button><button data-view="progress">◷ &nbsp; My progress</button><button data-view="profile">♙ &nbsp; Profile</button>
+</nav><div class="sidebox"><b>Daily learning goal</b><p>Complete one lesson today.</p><div class="progress"><span id="dailyBar" style="width:0%"></span></div><p id="dailyText">0 / 1 lessons</p></div>
+</aside><main class="main">
+<section class="view active" id="dashboard"><div class="hero"><div class="eyebrow">WELCOME TO NCA TECHNICAL</div><h1>Learn. Code. <span style="color:#68e4c6">Build.</span></h1><p>Master C, C++ and C# with structured lessons, practical code examples, quizzes and real-world projects. Start from the fundamentals and progress towards professional development.</p><button class="btn" data-open-course="C">Start learning →</button></div>
+<div class="grid stats"><div class="panel stat"><small>Available courses</small><strong>03</strong></div><div class="panel stat"><small>Lessons completed</small><strong id="statDone">0</strong></div><div class="panel stat"><small>Quiz attempts</small><strong id="statAttempts">0</strong></div><div class="panel stat"><small>Quiz accuracy</small><strong id="statAccuracy">0%</strong></div></div>
+<div class="row sectionhead"><h2>Explore programming languages</h2><button class="btn secondary small" data-view="courses">All courses →</button></div><div class="grid courses" id="dashboardCourses"></div>
+<div class="panel" style="padding:19px;margin-top:17px"><div class="eyebrow">KEEP LEARNING</div><h3>Build your programming foundation</h3><p class="muted">Study a lesson, practice the example, and complete the exercise before moving forward.</p><button class="btn" data-open-course="C">Continue with C Programming</button></div>
+</section>
+<section class="view" id="courses"><div class="eyebrow">STRUCTURED CURRICULUM</div><h1>Programming courses</h1><p class="muted">Choose a language. Each course contains beginner, intermediate and advanced lessons.</p><div class="grid courses" id="courseCards"></div><div id="courseWorkspace" class="hidden"></div></section>
+<section class="view" id="practice"><div class="eyebrow">TEST YOUR KNOWLEDGE</div><h1>Practice & quizzes</h1><p class="muted">Answer questions from C, C++ and C# fundamentals.</p><div class="panel" style="padding:22px;margin-top:18px"><div class="row"><b id="quizCounter">Question 1</b><span class="muted" id="quizScore">Score: 0</span></div><div class="progress" style="margin:12px 0"><span id="quizBar" style="width:0%"></span></div><h3 id="quizQuestion"></h3><div id="quizOptions"></div><p id="quizFeedback" class="muted"></p><div class="toolbar"><button class="btn" id="quizNext" disabled>Next question →</button><button class="btn secondary" id="quizRestart">Restart quiz</button></div></div></section>
+<section class="view" id="projects"><div class="eyebrow">BUILD YOUR PORTFOLIO</div><h1>Programming projects</h1><p class="muted">Use these projects to apply what you learn.</p><div class="grid courses" id="projectCards"></div></section>
+<section class="view" id="progress"><div class="eyebrow">YOUR LEARNING JOURNEY</div><h1>My progress</h1><div class="grid stats"><div class="panel stat"><small>Lessons completed</small><strong id="progressDone">0</strong></div><div class="panel stat"><small>Total lessons</small><strong id="progressTotal">60</strong></div><div class="panel stat"><small>Course completion</small><strong id="progressPct">0%</strong></div><div class="panel stat"><small>Quiz accuracy</small><strong id="progressAccuracy">0%</strong></div></div><div class="panel" style="padding:20px"><h3>Course-wise progress</h3><div id="courseProgress"></div></div><div class="toolbar"><button class="btn secondary" id="exportProgress">Export progress JSON</button><button class="btn secondary" id="resetProgress">Reset learning progress</button></div></section>
+<section class="view" id="profile"><div class="eyebrow">CREATOR & PLATFORM</div><h1>Profile</h1><div class="panel" style="padding:22px;margin-top:17px"><div class="row"><div style="display:flex;gap:14px;align-items:center"><div class="logo" style="width:65px;height:65px;border-radius:50%">N</div><div><h2 style="margin:0">Nil Chan Alom</h2><div class="muted">Founder / Creator · NCA Technical</div></div></div><span class="eyebrow">CREATOR</span></div><p class="muted">NCA Technical Programming Academy is a learning platform for students and beginners who want to develop programming skills in C, C++ and C#.</p><a href="https://codernil0.github.io/ncatechnical/" target="_blank" rel="noopener">Visit official profile ↗</a></div><div class="panel" style="padding:22px;margin-top:15px"><h3>About the academy</h3><p class="muted">Learn programming concepts, study syntax and examples, test your knowledge, and build practical projects. Course progress is saved in this browser.</p><p class="muted">Version 1.0 · NCA Technical</p></div></section>
+</main></div><footer class="footer">© 2026 NCA Technical · Programming Academy · Created by Nil Chan Alom · <a href="https://codernil0.github.io/ncatechnical/" target="_blank" rel="noopener">Official profile</a></footer></div>
+<script>
+const $=s=>document.querySelector(s);
+const courseInfo={
+C:{title:"C Programming",icon:"C",color:"#54d9b7",desc:"Learn procedural programming, memory management, pointers and data structures."},
+CPP:{title:"C++ Programming",icon:"C++",color:"#8eacff",desc:"Master object-oriented programming, templates, STL and modern C++."},
+CS:{title:"C# Programming",icon:"C#",color:"#c3a0ff",desc:"Learn C#, object-oriented design, LINQ, async programming and .NET development."}};
+const rawTopics={
+C:["Introduction to C","Program structure and compilation","Variables and constants","Data types and format specifiers","Input and output","Operators and expressions","Conditional statements","Loops","Nested loops and patterns","Arrays","Strings and string functions","Functions and prototypes","Recursion","Pointers","Pointer arithmetic","Structures and unions","Dynamic memory allocation","File handling","Preprocessor and macros","Data structures and algorithms"],
+CPP:["Introduction to C++","Program structure and compilation","Variables and data types","Input, output and operators","Conditional statements","Loops and patterns","Functions and overloading","Arrays and strings","Pointers and references","Classes and objects","Constructors and destructors","Encapsulation","Inheritance","Polymorphism and virtual functions","Abstraction","Templates","STL containers","STL algorithms and iterators","Exception handling and files","Modern C++ and smart pointers"],
+CS:["Introduction to C# and .NET","Program structure and compilation","Variables and data types","Input and output","Operators and expressions","Conditional statements","Loops","Arrays and strings","Methods and parameters","Classes and objects","Constructors and object lifetime","Encapsulation and access modifiers","Inheritance","Polymorphism and abstraction","Interfaces","Collections and generics","Exception handling","File handling","LINQ","Delegates, events and async/await"]
+};
+const descriptions=[
+"Understand the core concepts, purpose and practical use of this topic in real programming projects.",
+"Learn the syntax, key rules and how this concept fits into a complete program.",
+"Explore common patterns, best practices and typical mistakes when using this feature.",
+"Practice the concept with small examples before using it in larger applications."
+];
+const examples={
+C:[
+'#include <stdio.h>\nint main(void) {\n    printf("Hello, World!\\\\n");\n    return 0;\n}',
+'int age = 21;\nfloat price = 99.50f;\nchar grade = \'A\';\nconst int MAX = 100;',
+'int a = 10, b = 5;\nprintf("Sum: %d", a + b);\nprintf("Product: %d", a * b);',
+'if (marks >= 40) {\n    printf("Pass");\n} else {\n    printf("Try again");\n}',
+'for (int i = 1; i <= 5; i++) {\n    printf("%d\\\\n", i);\n}',
+'int add(int a, int b) {\n    return a + b;\n}',
+'int values[] = {10, 20, 30};\nfor (int i=0; i<3; i++)\n    printf("%d ", values[i]);',
+'int x = 10;\nint *ptr = &x;\nprintf("%d", *ptr);',
+'struct Student {\n    int id;\n    char grade;\n};',
+'FILE *fp = fopen("data.txt", "w");\nif (fp != NULL) {\n    fprintf(fp, "NCA Technical");\n    fclose(fp);\n}'
+],
+CPP:[
+'#include <iostream>\nint main() {\n    std::cout << "Hello, World!";\n    return 0;\n}',
+'int age = 21;\ndouble price = 99.50;\nbool active = true;',
+'int a=10, b=5;\nstd::cout << a+b;',
+'if (marks >= 40)\n    std::cout << "Pass";\nelse\n    std::cout << "Try again";',
+'for (int i=1; i<=5; i++)\n    std::cout << i << "\\\\n";',
+'int add(int a,int b) { return a+b; }',
+'std::vector<int> nums = {10,20,30};\nnums.push_back(40);',
+'int x=10;\nint* ptr=&x;\nstd::cout << *ptr;',
+'class Student {\npublic:\n    std::string name;\n    void show() { std::cout << name; }\n};',
+'auto values = std::make_unique<int>(42);\nstd::cout << *values;'
+],
+CS:[
+'using System;\nclass Program {\n    static void Main() {\n        Console.WriteLine("Hello, World!");\n    }\n}',
+'int age = 21;\ndouble price = 99.50;\nstring name = "Nil";',
+'int a=10, b=5;\nConsole.WriteLine(a+b);',
+'if (marks >= 40)\n    Console.WriteLine("Pass");\nelse\n    Console.WriteLine("Try again");',
+'for (int i=1; i<=5; i++)\n    Console.WriteLine(i);',
+'static int Add(int a,int b) { return a+b; }',
+'List<int> values = new() {10,20,30};\nvalues.Add(40);',
+'class Student {\n    public string Name { get; set; } = "";\n}',
+'try {\n    int n = int.Parse("abc");\n} catch (FormatException ex) {\n    Console.WriteLine(ex.Message);\n}',
+'var even = numbers.Where(n => n % 2 == 0);'
+]};
+const explanations={
+"Introduction to C":["C is a general-purpose procedural language.","The main function is the conventional entry point.","Compile source code before running the executable."],
+"Introduction to C++":["C++ supports procedural, object-oriented and generic programming.","iostream provides standard streams.","Use a modern compiler such as GCC, Clang or MSVC."],
+"Introduction to C# and .NET":["C# is a strongly typed, object-oriented language.","The .NET SDK builds and runs C# applications.","Console.WriteLine displays output."],
+"Pointers":["A pointer stores a memory address.","The & operator obtains an address.","The * operator dereferences a pointer."],
+"Classes and objects":["A class defines a type and its members.","An object is an instance of a class.","Access modifiers control visibility."],
+"LINQ":["LINQ means Language Integrated Query.","Where filters a sequence.","Select transforms each item."]
+};
+function codeFor(lang,i,title){
+ const ex=examples[lang],idx=({C:[0,1,2,3,4,5,6,7,7,6,6,5,5,7,7,8,9,9,1,6],CPP:[0,1,2,3,3,4,5,6,7,8,8,8,8,8,8,5,6,6,9,9],CS:[0,1,2,3,3,4,6,6,5,7,7,7,7,7,7,6,8,9,9,9]})[lang][i];
+ return ex[idx%ex.length];
+}
+function detail(lang,i){
+ const title=rawTopics[lang][i],code=codeFor(lang,i,title);
+ const generic=["Start by understanding the problem this feature solves.","Study the syntax and identify each keyword, symbol and expression.","Run small experiments and change the values to observe the result."];
+ const points=explanations[title]||generic;
+ return {title,code,points,desc:descriptions[i%4],task:`Practice: Create a small ${lang==="CS"?"C#":lang==="CPP"?"C++":"C"} program that demonstrates ${title.toLowerCase()}. Add comments, test at least three inputs, and handle invalid input where appropriate.`};
+}
+let progress=JSON.parse(localStorage.getItem("nca-academy-progress")||'{"C":[],"CPP":[],"CS":[]}');
+let quizStats=JSON.parse(localStorage.getItem("nca-academy-quiz")||'{"attempts":0,"correct":0}');
+let currentLang="C",currentLesson=0,quizIndex=0,quizScore=0,answered=false;
+const quizzes=[
+["C","Which function is the conventional entry point of a C program?",["start()","main()","run()","init()"],1,"main() is the conventional entry point."],
+["C","Which symbol ends most C statements?",[";",":",".",","],0,"A semicolon ends most C statements."],
+["C","Which operator obtains the address of a variable in C?",["*","&","%","!"],1,"The ampersand operator obtains an object's address."],
+["C","Which header declares printf?",["stdlib.h","string.h","stdio.h","math.h"],2,"printf is declared in stdio.h."],
+["C++","Which stream is used for standard output in C++?",["cin","cout","cerrin","print"],1,"cout is the standard output stream."],
+["C++","Which keyword declares a class?",["object","class","define","method"],1,"The class keyword declares a class."],
+["C++","Which container is a resizable array in STL?",["vector","tuple","pair","bitset"],0,"std::vector is a dynamic array container."],
+["C++","Which feature enables runtime polymorphism?",["Macros","Virtual functions","Namespaces","Typedef"],1,"Virtual functions support dynamic dispatch."],
+["CS","Which type stores true or false in C#?",["int","string","bool","char"],2,"bool stores true or false."],
+["CS","Which keyword creates an object in C#?",["make","new","objectify","create"],1,"new creates an instance."],
+["CS","What does LINQ help query?",["Only files","Collections and data sources","Only images","CPU registers"],1,"LINQ provides query capabilities for data."],
+["CS","Which keyword is used with asynchronous methods?",["async","virtual","unsafe","sealed"],0,"async marks an asynchronous method."]
+];
+function save(){localStorage.setItem("nca-academy-progress",JSON.stringify(progress));localStorage.setItem("nca-academy-quiz",JSON.stringify(quizStats));}
+function totalDone(){return Object.values(progress).reduce((n,a)=>n+a.length,0)}
+function accuracy(){return quizStats.attempts?Math.round(quizStats.correct/quizStats.attempts*100):0}
+function updateStats(){
+ const n=totalDone(),pct=Math.round(n/60*100);
+ ["statDone","progressDone"].forEach(id=>$("#"+id).textContent=n);
+ $("#statAttempts").textContent=quizStats.attempts;$("#statAccuracy").textContent=accuracy()+"%";$("#progressAccuracy").textContent=accuracy()+"%";
+ $("#progressTotal").textContent=60;$("#progressPct").textContent=pct+"%";$("#headerProgress").textContent=pct+"% completed";
+ $("#dailyBar").style.width=(n?100:0)+"%";$("#dailyText").textContent=(n?1:0)+" / 1 lessons";
+ $("#courseProgress").innerHTML=Object.keys(courseInfo).map(k=>{let p=Math.round(progress[k].length/20*100);return `<div style="margin:17px 0"><div class="row"><b>${courseInfo[k].title}</b><span class="muted">${progress[k].length}/20 · ${p}%</span></div><div class="progress" style="margin-top:7px"><span style="width:${p}%"></span></div></div>`}).join("");
+}
+function card(k){let c=courseInfo[k],p=Math.round(progress[k].length/20*100);return `<article class="panel course"><div class="courseicon" style="color:${c.color}">${c.icon}</div><h3>${c.title}</h3><p>${c.desc}</p><div class="row muted" style="font-size:12px"><span>20 lessons</span><span>${p}% complete</span></div><div class="progress" style="margin:9px 0 15px"><span style="width:${p}%"></span></div><button class="btn" data-open-course="${k}">Open course →</button></article>`}
+function drawCards(){$("#dashboardCourses").innerHTML=Object.keys(courseInfo).map(card).join("");$("#courseCards").innerHTML=Object.keys(courseInfo).map(card).join("")}
+function openView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));if(name==="progress")updateStats();window.scrollTo({top:0,behavior:"smooth"})}
+function openCourse(k){currentLang=k;currentLesson=0;openView("courses");$("#courseWorkspace").classList.remove("hidden");renderCourse();$("#courseWorkspace").scrollIntoView({behavior:"smooth",block:"start"})}
+function renderCourse(){
+ let k=currentLang,topics=rawTopics[k],c=courseInfo[k];
+ $("#courseWorkspace").innerHTML=`<div class="row sectionhead"><div><div class="eyebrow">COURSE CURRICULUM</div><h2>${c.title}</h2><p class="muted">${c.desc}</p></div><button class="btn secondary small" id="closeCourse">Close course</button></div><input class="search" id="lessonSearch" placeholder="Search this course's lessons..."><div class="coursepage"><div class="panel lessonlist" id="lessonList"></div><article class="panel lessoncontent" id="lessonContent"></article></div>`;
+ $("#closeCourse").onclick=()=>$("#courseWorkspace").classList.add("hidden");
+ $("#lessonSearch").oninput=renderLessonList;
+ renderLessonList();renderLesson();
+}
+function renderLessonList(){
+ let q=$("#lessonSearch").value.toLowerCase();
+ $("#lessonList").innerHTML=rawTopics[currentLang].map((t,i)=>({t,i})).filter(x=>x.t.toLowerCase().includes(q)).map(({t,i})=>`<button class="lessonitem ${i===currentLesson?'selected':''}" data-lesson="${i}"><small>LESSON ${String(i+1).padStart(2,"0")} · ${i<6?"BEGINNER":i<14?"INTERMEDIATE":"ADVANCED"}</small>${progress[currentLang].includes(i)?"✓ ":""}${t}</button>`).join("")||'<p class="muted">No matching lessons.</p>';
+}
+function renderLesson(){
+ let d=detail(currentLang,currentLesson),done=progress[currentLang].includes(currentLesson);
+ $("#lessonContent").innerHTML=`<div class="eyebrow">LESSON ${String(currentLesson+1).padStart(2,"0")} OF 20</div><h2>${d.title}</h2><p>${d.desc}</p><div class="topicbox"><b>What you will learn</b><ul>${d.points.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="row"><b>Code example</b><button class="btn secondary small" id="copyCode">Copy code</button></div><pre class="code" id="lessonCode"></pre><div class="topicbox"><b>Practice exercise</b><p>${d.task}</p></div><div class="toolbar"><button class="btn secondary" id="prevLesson" ${currentLesson===0?"disabled":""}>← Previous</button><button class="btn" id="completeLesson">${done?"Completed ✓":"Mark as completed ✓"}</button><button class="btn secondary" id="nextLesson" ${currentLesson===19?"disabled":""}>Next lesson →</button></div><p class="muted" style="font-size:12px">Code snippets are educational examples. Compile and test them in a local development environment.</p>`;
+ $("#lessonCode").textContent=d.code;
+ $("#copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(d.code);$("#copyCode").textContent="Copied ✓"}catch(e){$("#copyCode").textContent="Select code to copy"}};
+ $("#prevLesson").onclick=()=>{currentLesson--;renderLessonList();renderLesson()};
+ $("#nextLesson").onclick=()=>{currentLesson++;renderLessonList();renderLesson()};
+ $("#completeLesson").onclick=()=>{if(!done)progress[currentLang].push(currentLesson);save();renderLessonList();renderLesson();updateStats();drawCards()};
+}
+document.addEventListener("click",e=>{let v=e.target.closest("[data-view]");if(v)openView(v.dataset.view);let c=e.target.closest("[data-open-course]");if(c)openCourse(c.dataset.openCourse);let l=e.target.closest("[data-lesson]");if(l){currentLesson=+l.dataset.lesson;renderLessonList();renderLesson()}});
+const projectList=[
+["C","Student Record Management System","Structures, arrays, functions and file handling."],["C","Bank Management System","Functions, structures, file operations and validation."],["C","Quiz Game","Conditions, loops, arrays and score tracking."],["C","Inventory Manager","Dynamic memory, structures and file handling."],
+["CPP","Library Management System","Classes, inheritance, STL and file handling."],["CPP","Banking Application","Encapsulation, constructors and polymorphism."],["CPP","Hospital Management System","OOP, vectors, searching and sorting."],["CPP","Student Result Analyzer","STL algorithms, files and templates."],
+["CS","Student Management API","C#, ASP.NET Core, routing and dependency injection."],["CS","Expense Tracker","Collections, LINQ, file storage and validation."],["CS","Employee Payroll App","OOP, interfaces, exceptions and reports."],["CS","Task Management App","Async methods, collections and .NET architecture."]
+];
+$("#projectCards").innerHTML=projectList.map(([k,n,d])=>`<article class="panel course"><div class="eyebrow">${courseInfo[k].title}</div><h3>${n}</h3><p>${d}</p><button class="btn secondary small" data-open-course="${k}">Study relevant lessons →</button></article>`).join("");
+function renderQuiz(){
+ let q=quizzes[quizIndex];answered=false;$("#quizCounter").textContent=`Question ${quizIndex+1} of ${quizzes.length}`;$("#quizScore").textContent="Session score: "+quizScore;$("#quizBar").style.width=((quizIndex+1)/quizzes.length*100)+"%";$("#quizQuestion").textContent=q[1];$("#quizFeedback").textContent="";$("#quizNext").disabled=true;$("#quizOptions").innerHTML=q[2].map((a,i)=>`<button class="quizopt" data-answer="${i}">${String.fromCharCode(65+i)}. ${a}</button>`).join("");
+}
+$("#quizOptions").addEventListener("click",e=>{let b=e.target.closest("[data-answer]");if(!b||answered)return;answered=true;let q=quizzes[quizIndex],n=+b.dataset.answer;quizStats.attempts++;if(n===q[3]){quizScore++;quizStats.correct++;$("#quizFeedback").textContent="Correct! "+q[4]}else $("#quizFeedback").textContent="Not quite. "+q[4];document.querySelectorAll(".quizopt").forEach((x,i)=>{if(i===q[3])x.classList.add("correct");if(i===n&&n!==q[3])x.classList.add("wrong")});$("#quizNext").disabled=false;save();updateStats()});
+$("#quizNext").onclick=()=>{if(!answered)return;if(quizIndex<quizzes.length-1){quizIndex++;renderQuiz()}else{$("#quizQuestion").textContent=`Quiz finished! You scored ${quizScore} out of ${quizzes.length}.`;$("#quizOptions").innerHTML="";$("#quizFeedback").textContent="Your overall accuracy is "+accuracy()+"%.";$("#quizNext").disabled=true}};
+$("#quizRestart").onclick=()=>{quizIndex=0;quizScore=0;renderQuiz()};
+$("#exportProgress").onclick=()=>{let blob=new Blob([JSON.stringify({progress,quizStats,exportedAt:new Date().toISOString()},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="nca-learning-progress.json";a.click();URL.revokeObjectURL(a.href)};
+$("#resetProgress").onclick=()=>{if(confirm("Reset all saved lesson and quiz progress in this browser?")){progress={C:[],CPP:[],CS:[]};quizStats={attempts:0,correct:0};save();drawCards();updateStats();if(!$("#courseWorkspace").classList.contains("hidden"))renderCourse()}};
+drawCards();updateStats();renderQuiz();
+</script></body></html>
