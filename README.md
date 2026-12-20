@@ -12,7 +12,7 @@ The academy now includes **11 tracks with 20 lessons each (220 lessons total)**:
 - AI Prompt Engineering
 - Advanced Excel
 
-Each track includes a structured topic list, a lesson explanation, an example or template, and a practice task. The academy also includes quizzes, project ideas, search, browser-local progress tracking, and JSON progress export.
+Each track includes a structured topic list, a lesson explanation, an example or template, and a practice task. The Advanced Excel track includes formula examples for SUM, AVERAGE, COUNT, IF/IFS, SUMIF/SUMIFS, COUNTIF/COUNTIFS, XLOOKUP, INDEX/MATCH, IFERROR, text and date functions, FILTER, SORT, UNIQUE, SUBTOTAL and LET. The AI Prompt Engineering track includes reusable prompts for Excel formulas, MIS reports, dashboards, data analysis, Power Query, coding, research and safe workplace use. The academy also includes quizzes, project ideas, search, browser-local progress tracking, and JSON progress export.
 
 ## Run locally
 
