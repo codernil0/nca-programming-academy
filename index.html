@@ -47,8 +47,8 @@ JS:['const greet = name => "Hello, " + name + "!";\nconsole.log(greet("NCA"));',
 JAVA:['public class Main {\n public static void main(String[] args) {\n  System.out.println("Hello, NCA!");\n }\n}','List<Integer> marks = List.of(70, 82, 91);\nvar passed = marks.stream().filter(m -> m >= 75).toList();'],
 PYTHON:['def greet(name):\n    return f"Hello, {name}!"\n\nprint(greet("NCA"))','scores = [65, 80, 92]\npassed = [score for score in scores if score >= 70]\nprint(passed)','try:\n    amount = float(input("Amount: "))\nexcept ValueError:\n    print("Enter a valid number")'],
 DOTNET:['dotnet new webapi -n NcaLearningApi\ncd NcaLearningApi\ndotnet run','var builder = WebApplication.CreateBuilder(args);\nvar app = builder.Build();\napp.MapGet("/", () => "NCA API is running");\napp.Run();','builder.Services.AddScoped<ILessonService, LessonService>();'],
-PROMPTS:['Act as a patient programming tutor.\nExplain [TOPIC] for a beginner.\nGive a definition, example, common mistake and 3 practice questions.','Context: I prepare weekly MIS reports.\nTask: analyse the attached table.\nReturn key trends, anomalies and 3 actions.\nDo not invent missing data.','Review this answer for accuracy.\nSeparate verified facts from assumptions.\nList what needs checking and explain why.'],
-EXCEL:['=SUM(B2:B20)\n=AVERAGE(B2:B20)\n=COUNTIF(C2:C20,"Done")','=IF(D2>=100,"Achieved","Gap")','=XLOOKUP(A2,Employees[ID],Employees[Name],"Not found")','=FILTER(A2:D100,D2:D100="Open","No records")'],
+PROMPTS:["Act as an Excel tutor. Explain [FORMULA] in simple language. Show its syntax, each argument, a small sample table, expected result, and one common mistake.","You are an Excel specialist. I need to calculate [BUSINESS METRIC]. Ask for missing column details first, then recommend a formula and explain it.","Review this workbook structure: [COLUMN HEADERS]. Recommend suitable data types, table names, and a clean layout. Do not invent data.","Write an Excel formula for [TASK]. My columns are [COLUMN DETAILS]. Return the formula, explain each part, and give a test example.","Create a formula learning exercise for SUM, AVERAGE, COUNT, COUNTA, MAX and MIN. Include sample values and answer key.","Explain how to use IF, IFS, AND and OR for [BUSINESS RULE]. Provide a readable formula and test boundary cases.","Build a SUMIFS and COUNTIFS solution for this requirement: [REQUIREMENT]. Identify the criteria ranges and explain matching dimensions.","Recommend an XLOOKUP formula to find [RETURN VALUE] using [LOOKUP KEY]. Include a not-found result and exact-match behaviour.","Compare XLOOKUP with INDEX and MATCH for [LOOKUP TASK]. Explain compatibility and when each approach is useful.","Clean these text values in Excel: [EXAMPLE VALUES]. Suggest TRIM, CLEAN, SUBSTITUTE, TEXTBEFORE or TEXTAFTER where appropriate.","Create a date formula for [DATE TASK]. Explain TODAY, EOMONTH, NETWORKDAYS and how blanks or invalid dates should be handled.","Design a dynamic-array solution using FILTER, SORT and UNIQUE for [DATA TASK]. Explain spill ranges and compatibility limitations.","Analyse this anonymised dataset: [PASTE DATA]. Summarise totals, averages, outliers and trends. Show calculations and flag assumptions.","Create an MIS report outline from these KPIs: [KPI LIST]. Include target, actual, variance, achievement %, trend and action owner.","Help me design an Excel dashboard for [BUSINESS AREA]. Recommend PivotTables, charts, slicers, KPIs and a clean page layout.","Give me step-by-step Power Query instructions to clean [DATA SOURCE]. Include remove duplicates, trim text, change types and handle nulls.","Review this formula: [PASTE FORMULA]. Explain what it does, identify errors or edge cases, and propose a clearer alternative.","Create a monthly sales report using these columns: [COLUMNS]. Suggest formulas, PivotTable fields and checks to reconcile totals.","Convert this repeated manual Excel task into a safe automation plan. Compare formulas, Power Query, Office Scripts and VBA; explain risks.","Act as a careful analyst. Use only the supplied data [DATA]. Separate facts from assumptions, show calculations, flag missing values, and never fabricate results."],
+EXCEL:["=SUM(B2:B100)   // Total","=AVERAGE(B2:B100)   // Average","=COUNT(B2:B100)   // Numeric cells\n=COUNTA(A2:A100)   // Non-empty cells\n=COUNTBLANK(A2:A100)   // Blank cells","=MAX(B2:B100)   // Highest value\n=MIN(B2:B100)   // Lowest value","=IF(C2>=100,\"Achieved\",\"Pending\")","=IFS(C2>=90,\"Excellent\",C2>=75,\"Good\",C2>=50,\"Average\",TRUE,\"Needs improvement\")","=IF(AND(B2>=50,C2=\"Present\"),\"Eligible\",\"Not eligible\")\n=IF(OR(B2=\"Urgent\",C2=\"High\"),\"Prioritise\",\"Normal\")","=SUMIF(A2:A100,\"North\",B2:B100)","=SUMIFS(D2:D100,A2:A100,\"North\",B2:B100,\">=\"&DATE(2026,1,1))","=COUNTIF(C2:C100,\"Completed\")\n=COUNTIFS(A2:A100,\"North\",C2:C100,\"Completed\")","=AVERAGEIF(A2:A100,\"North\",B2:B100)","=XLOOKUP(E2,A2:A100,B2:B100,\"Not found\")","=INDEX(C2:C100,MATCH(E2,A2:A100,0))","=IFERROR(A2/B2,0)","=TRIM(A2)   // Remove extra spaces\n=PROPER(A2)   // Title case\n=LEFT(A2,3)   // First 3 characters\n=TEXTJOIN(\" \",TRUE,A2,B2)","=TODAY()   // Current date\n=NOW()   // Current date and time\n=EOMONTH(A2,0)   // Month end\n=NETWORKDAYS(A2,B2)   // Working days","=FILTER(A2:D100,D2:D100=\"Open\",\"No records\")\n=SORT(A2:D100,2,-1)\n=UNIQUE(A2:A100)","=SUBTOTAL(9,B2:B100)   // Sum visible filtered rows","=LET(total,SUM(B2:B100),count,COUNTA(A2:A100),total/count)","=SUMIFS(Sales[Amount],Sales[Region],$A2,Sales[Month],B$1)\n// Copy across and down for a summary matrix","=AND($D2<>\"\",$D2<TODAY())\n// Use as a conditional-formatting rule for overdue rows"],
 C:['#include <stdio.h>\nint main(void) { printf("Hello, NCA!\\n"); return 0; }','int score = 95;\nfloat price = 49.5f;\nchar grade = \'A\';','for (int i=1; i<=5; i++) printf("%d\\n", i);'],
 CPP:['#include <iostream>\nint main(){ std::cout << "Hello, NCA!"; }','std::vector<int> values{2,4,6};\nvalues.push_back(8);'],
 CS:['using System;\nConsole.WriteLine("Hello, NCA!");','var even = numbers.Where(n => n % 2 == 0);']
@@ -56,10 +56,101 @@ CS:['using System;\nConsole.WriteLine("Hello, NCA!");','var even = numbers.Where
 function codeFor(lang,i){const arr=codeExamples[lang]||[];return arr.length?arr[i%arr.length]:"Create a small example that demonstrates this concept.";}
 function detail(lang,i){
  const title=rawTopics[lang][i], code=codeFor(lang,i);
- const notes={HTML:["HTML describes the structure and meaning of web content.","Use semantic elements where possible.","Keep labels, headings and alternative text meaningful."],CSS:["CSS controls presentation and layout.","Prefer reusable classes and design tokens.","Test layouts at narrow and wide viewport sizes."],JS:["JavaScript adds behaviour and data handling to web pages.","Use const by default and let when reassignment is needed.","Handle errors and validate external data."],JAVA:["Java code runs on the Java Virtual Machine.","Classes organise state and behaviour.","Use collections and exceptions to write maintainable applications."],PYTHON:["Python emphasises readable syntax and a large standard library.","Use meaningful names and small reusable functions.","Validate input and handle expected exceptions."],DOTNET:[".NET provides the runtime, libraries and tools for application development.","ASP.NET Core supports APIs and web applications.","Use dependency injection, configuration and logging."],PROMPTS:["A useful prompt states the task, context, constraints and expected output.","Give examples when format or quality matters.","Check important outputs because AI can make mistakes."],EXCEL:["Use structured tables and clear field names for reliable analysis.","Choose formulas that are auditable and easy to maintain.","Validate results against known totals or sample records."]};
- const points=notes[lang]||["Understand the purpose and syntax of this concept.","Follow the example and identify the important statements.","Practise with different values and handle invalid input where appropriate."];
- return {title,code,points,desc:descriptions[i%4],task:"Practice: create a small exercise demonstrating "+title.toLowerCase()+". Use realistic sample data, test at least three cases, and write down the expected result."};
+ const excelNotes=[
+ ["Learn the workbook layout, tables, rows, columns and clean data structure.","Convert source ranges to Excel Tables so formulas and ranges can expand.","Use clear headers and keep raw data separate from reports."],
+ ["Relative references change when copied; absolute references stay fixed.","Use $A$1 to lock both row and column, A$1 to lock a row, and $A1 to lock a column.","Test a copied formula in more than one row and column."],
+ ["Choose number, currency, percentage and date formats to match the data.","Custom formats change display, not the stored value.","Avoid storing numbers or dates as text."],
+ ["SUM adds values; AVERAGE calculates the mean; COUNT counts numeric cells.","COUNTA counts non-empty cells; MAX and MIN return extremes.","Check ranges and blanks before trusting a total."],
+ ["IF tests one condition and returns one of two results.","IFS handles multiple conditions in order; the first true condition wins.","Use clear labels and include a final fallback condition."],
+ ["SUMIF and SUMIFS add values that meet criteria.","COUNTIF and COUNTIFS count matching records.","In SUMIFS, the sum range comes first; criteria ranges follow in pairs."],
+ ["Use TRIM, CLEAN, LEFT, RIGHT, MID, LEN, UPPER, LOWER and PROPER to standardise text.","TEXTJOIN combines text; SUBSTITUTE replaces matching text.","Test formulas on blanks, extra spaces and unexpected characters."],
+ ["TODAY returns the current date; NOW returns date and time.","EOMONTH finds a month end; NETWORKDAYS counts working days.","Excel stores dates as serial values; check that source cells are real dates."],
+ ["XLOOKUP searches a range and returns a matching value from another range.","Specify a not-found message to avoid confusing errors.","XLOOKUP is not available in some older Excel versions."],
+ ["INDEX returns a value at a position; MATCH finds the position of a lookup value.","Use exact match with MATCH(...,0) for IDs and names.","Check for duplicate keys and missing matches."],
+ ["FILTER returns matching rows; SORT orders data; UNIQUE returns distinct values.","Dynamic-array formulas spill into neighbouring cells.","Spill ranges need empty space and are not supported in every older Excel version."],
+ ["Sort and filter help inspect a dataset without changing its source values.","Use data validation to restrict entries and reduce inconsistent spelling.","Keep a clear, documented list of permitted values."],
+ ["Excel Tables expand automatically and support structured references.","Use meaningful table names such as Sales or Employees.","Structured references make formulas easier to read and maintain."],
+ ["Conditional formatting highlights values based on rules.","Use data bars, colour scales, duplicate checks and formula-based rules.","Do not rely on colour alone to communicate important information."],
+ ["PivotTables summarise large tables by categories and measures.","Place fields in Rows, Columns, Values and Filters as appropriate.","Refresh the PivotTable after the source data changes."],
+ ["Choose charts that answer a specific business question.","Use line charts for trends, bars for category comparisons and cards for KPIs.","Avoid clutter, misleading axes and unnecessary 3D effects."],
+ ["Power Query imports and transforms data using repeatable steps.","Typical steps include remove duplicates, trim text, change types and replace nulls.","Keep the original source unchanged and document transformations."],
+ ["Goal Seek finds an input value for a desired formula result.","Use What-If Analysis for scenarios and sensitivity checks.","Record assumptions and compare scenarios before making decisions."],
+ ["Protect formulas and document important assumptions.","Use formula auditing tools to trace precedents and dependents.","Protection reduces accidental edits; it is not strong data security."],
+ ["Combine clean source tables, formulas, PivotTables and charts into an MIS dashboard.","Show target, actual, variance, achievement percentage and trend.","Validate totals against source data before sharing the dashboard."]
+ ];
+ const aiNotes=[
+ ["AI systems generate responses from patterns and instructions; they can make mistakes.","Use AI to assist with drafting, explaining, summarising and brainstorming.","Verify important information and never treat generated output as automatically correct."],
+ ["A role and a clear task help set the response direction.","State the audience, skill level and intended result.","Avoid vague instructions such as 'do everything'."],
+ ["Provide relevant background, definitions and constraints.","Use anonymised examples instead of confidential company or customer data.","Tell the model what information it must not assume."],
+ ["Specify whether you need a table, checklist, formula, email or step-by-step guide.","Set the required length and tone.","A clear output format reduces editing."],
+ ["Give one or two examples of the desired answer when format matters.","Show both acceptable and unacceptable output if useful.","Check whether the model follows the example accurately."],
+ ["Split complex work into stages such as inspect, calculate, validate and summarise.","Ask for assumptions and checks at each stage.","Review the final result rather than relying on an unchecked chain of outputs."],
+ ["Improve prompts based on the response and identify what was missing.","Change one instruction at a time to understand its effect.","Keep a record of prompts that work reliably."],
+ ["Use a short question-and-answer exchange to gather missing requirements.","Ask the AI to clarify before drafting when essential details are absent.","Do not let it fill gaps with invented facts."],
+ ["Ask for a concise explanation, key assumptions and verification steps.","Request the result and evidence, not hidden private reasoning.","Check calculations and sources independently."],
+ ["Compare a few possible approaches against clear criteria.","Ask for pros, cons, risks and a recommendation rationale.","Treat generated alternatives as ideas to evaluate, not verified facts."],
+ ["Use placeholders such as [DATE], [REGION] and [KPI] in reusable templates.","Define the input fields and output structure.","Remove sensitive values before reusing a prompt."],
+ ["Ask for code with language version, constraints, comments and test cases.","Request edge cases and explain any dependencies.","Run and review generated code in a safe environment."],
+ ["Provide column names, units, date range and the business question.","Ask for summary statistics, anomalies and limitations.","Never claim a trend unless the supplied data supports it."],
+ ["Ask for an Excel formula using the exact column names and sample rows.","Request formula syntax, argument explanation and a test case.","Check locale separators and Excel version compatibility."],
+ ["Ask for a structured summary with key points and unanswered questions.","Request source links when external research is involved.","Verify dates, quotations and claims against original sources."],
+ ["Ask the AI to label supplied facts, assumptions and uncertain statements.","Request calculation steps or source references for important claims.","Do not treat a confident tone as proof."],
+ ["Use explicit rules such as 'use only the supplied data' and 'say when information is missing'.","Ask for uncertainty and limitations to be stated.","No prompt can guarantee that a model will never hallucinate."],
+ ["Do not paste passwords, personal records, confidential reports or proprietary data into unapproved tools.","Follow workplace AI policy and review outputs before sharing.","Check privacy, copyright and bias risks."],
+ ["Test prompts on several representative examples, including difficult cases.","Score accuracy, completeness, consistency and usefulness.","Revise prompts when the outputs fail a defined requirement."],
+ ["Store prompts with their purpose, inputs, output format and review checklist.","Create separate templates for reports, Excel formulas, emails and coding.","Review templates regularly as tools and workplace needs change."]
+ ];
+ const excelTask=[
+ "Create a workbook with a Sales table and calculate total sales, average sales, record count, highest sale and lowest sale.",
+ "Copy a formula down a table using relative and absolute references. Explain which references must stay fixed.",
+ "Format sales, percentages and dates correctly. Demonstrate that formatting does not change the underlying value.",
+ "Use SUM, AVERAGE, COUNT, COUNTA, MAX and MIN on a sample dataset and verify the results manually.",
+ "Write an IF formula to mark target achievement and an IFS formula to assign performance bands.",
+ "Calculate region-wise sales using SUMIF and SUMIFS, then count completed orders using COUNTIFS.",
+ "Clean inconsistent names using TRIM and PROPER, then combine first and last names using TEXTJOIN.",
+ "Calculate days between two dates and working days using NETWORKDAYS. Check a month-end date with EOMONTH.",
+ "Use XLOOKUP to return an employee name from an employee ID, including a not-found result.",
+ "Use INDEX and MATCH to retrieve a value and compare the result with XLOOKUP.",
+ "Use FILTER to show open orders, SORT to order by value and UNIQUE to list distinct regions.",
+ "Add a filter and data validation dropdown to a small employee or sales table.",
+ "Convert a range to an Excel Table and rewrite a formula using structured references.",
+ "Highlight duplicate IDs, overdue dates and values below target using conditional formatting.",
+ "Build a PivotTable showing sales by region and month, then add a PivotChart.",
+ "Create a dashboard with KPI cards and a suitable trend chart. Label units and reporting period.",
+ "Use Power Query to remove duplicates, trim text, set data types and handle blank fields.",
+ "Use Goal Seek to find the sales value needed to reach a target profit.",
+ "Audit a workbook, trace formula references and protect formula cells from accidental editing.",
+ "Build an MIS dashboard with target, actual, variance, achievement percentage and action owner. Reconcile totals."
+ ];
+ const aiTask=[
+ "Ask an AI tool to explain one capability and one limitation of generative AI in plain language.",
+ "Write a role-based prompt for a beginner-friendly explanation of a workplace topic.",
+ "Provide a non-confidential scenario and ask the AI to list facts, assumptions and missing context.",
+ "Ask for the same content as a short email and as a five-point checklist.",
+ "Give an example output format and ask the AI to follow it with a new topic.",
+ "Break a report task into data checks, analysis, summary and recommendations.",
+ "Improve a vague prompt in two iterations and note what changed.",
+ "Use an interview-style prompt to gather requirements before drafting a report.",
+ "Ask for a concise result, assumptions and verification checklist.",
+ "Compare three proposed solutions using cost, effort, risk and benefit criteria.",
+ "Create a reusable prompt template with placeholders for month, region and KPI.",
+ "Ask AI to write a small code example and include tests and edge cases.",
+ "Analyse a small anonymised table and ask for trends without inventing missing values.",
+ "Request an Excel formula using exact column names, a sample row and a test result.",
+ "Summarise a short supplied document and list claims that need source verification.",
+ "Ask AI to review a draft and label statements as supported, uncertain or unsupported.",
+ "Create a prompt that explicitly reports missing data instead of guessing.",
+ "Rewrite a prompt so it excludes confidential personal and company information.",
+ "Test one prompt against three sample inputs and score accuracy and usefulness.",
+ "Build a prompt library for weekly MIS reporting, Excel help and professional emails."
+ ];
+ const notes=lang==="EXCEL"?excelNotes:lang==="PROMPTS"?aiNotes:null;
+ const points=notes?notes[i]:["Understand the purpose and syntax of this concept.","Follow the example and identify the important statements.","Practise with different values and handle invalid input where appropriate."];
+ const task=lang==="EXCEL"?excelTask[i]:lang==="PROMPTS"?aiTask[i]:"Practice: create a small exercise demonstrating "+title.toLowerCase()+". Use realistic sample data, test at least three cases, and write down the expected result.";
+ const label=lang==="EXCEL"?"Excel formula example":lang==="PROMPTS"?"Reusable AI prompt":"Code example";
+ return {title,code,points,desc:descriptions[i%4],task,label};
 }
+let progress=
 let progress=JSON.parse(localStorage.getItem("nca-academy-progress")||"{}");
 Object.keys(courseInfo).forEach(k=>{if(!Array.isArray(progress[k]))progress[k]=[];});
 let quizStats=JSON.parse(localStorage.getItem("nca-academy-quiz")||'{"attempts":0,"correct":0}');
@@ -84,7 +175,13 @@ const quizzes=[
 ["PYTHON","Which keyword defines a function in Python?",["func","function","def","lambda"],2,"def defines a function."],
 ["DOTNET","Which CLI command creates a new .NET project?",["dotnet make","dotnet new","dotnet start","dotnet buildnew"],1,"dotnet new creates a project from a template."],
 ["PROMPTS","Which prompt element explains the situation and background?",["Context","Decoration","Randomness","Font"],0,"Context gives the model relevant background."],
-["EXCEL","Which feature summarises data by categories interactively?",["WordArt","PivotTable","Page Break","Find"],1,"PivotTables summarise and analyse tabular data."]
+["EXCEL","Which feature summarises data by categories interactively?",["WordArt","PivotTable","Page Break","Find"],1,"PivotTables summarise and analyse tabular data."],
+["EXCEL","Which formula adds values that meet more than one condition?",["SUM","SUMIFS","COUNT","MAX"],1,"SUMIFS adds values using multiple criteria."],
+["EXCEL","Which function returns a matching value from another range using a lookup key?",["XLOOKUP","ROUND","TODAY","LEFT"],0,"XLOOKUP searches a range and returns a corresponding value."],
+["EXCEL","Which function returns only rows that meet a condition in modern Excel?",["FILTER","CONCAT","NOW","COUNT"],0,"FILTER returns rows that meet the specified include condition."],
+["EXCEL","Which function counts cells that meet multiple conditions?",["COUNT","COUNTA","COUNTIFS","SUM"],2,"COUNTIFS counts records that match multiple criteria."],
+["PROMPTS","What should you do before asking AI to analyse workplace data?",["Paste all confidential records","Remove sensitive information and provide context","Ask it to guess missing values","Skip validation"],1,"Use approved tools and anonymise sensitive data before sharing."],
+["PROMPTS","What is a good way to reduce unsupported AI claims?",["Demand confidence","Ask it to use supplied data and flag unknowns","Remove all context","Never review the answer"],1,"Ask AI to separate facts from assumptions and state missing information."]
 ];
 function save(){localStorage.setItem("nca-academy-progress",JSON.stringify(progress));localStorage.setItem("nca-academy-quiz",JSON.stringify(quizStats));}
 function totalDone(){return Object.values(progress).reduce((n,a)=>n+a.length,0)}
@@ -114,7 +211,7 @@ function renderLessonList(){
 }
 function renderLesson(){
  let d=detail(currentLang,currentLesson),done=progress[currentLang].includes(currentLesson);
- $("#lessonContent").innerHTML=`<div class="eyebrow">LESSON ${String(currentLesson+1).padStart(2,"0")} OF 20</div><h2>${d.title}</h2><p>${d.desc}</p><div class="topicbox"><b>What you will learn</b><ul>${d.points.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="row"><b>Code example</b><button class="btn secondary small" id="copyCode">Copy code</button></div><pre class="code" id="lessonCode"></pre><div class="topicbox"><b>Practice exercise</b><p>${d.task}</p></div><div class="toolbar"><button class="btn secondary" id="prevLesson" ${currentLesson===0?"disabled":""}>← Previous</button><button class="btn" id="completeLesson">${done?"Completed ✓":"Mark as completed ✓"}</button><button class="btn secondary" id="nextLesson" ${currentLesson===19?"disabled":""}>Next lesson →</button></div><p class="muted" style="font-size:12px">Code snippets are educational examples. Compile and test them in a local development environment.</p>`;
+ $("#lessonContent").innerHTML=`<div class="eyebrow">LESSON ${String(currentLesson+1).padStart(2,"0")} OF 20</div><h2>${d.title}</h2><p>${d.desc}</p><div class="topicbox"><b>What you will learn</b><ul>${d.points.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="row"><b>${d.label}</b><button class="btn secondary small" id="copyCode">Copy</button></div><pre class="code" id="lessonCode"></pre><div class="topicbox"><b>Practice exercise</b><p>${d.task}</p></div><div class="toolbar"><button class="btn secondary" id="prevLesson" ${currentLesson===0?"disabled":""}>← Previous</button><button class="btn" id="completeLesson">${done?"Completed ✓":"Mark as completed ✓"}</button><button class="btn secondary" id="nextLesson" ${currentLesson===19?"disabled":""}>Next lesson →</button></div><p class="muted" style="font-size:12px">Code snippets are educational examples. Compile and test them in a local development environment.</p>`;
  $("#lessonCode").textContent=d.code;
  $("#copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(d.code);$("#copyCode").textContent="Copied ✓"}catch(e){$("#copyCode").textContent="Select code to copy"}};
  $("#prevLesson").onclick=()=>{currentLesson--;renderLessonList();renderLesson()};
