@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Learn programming, web development, .NET, AI prompting and Microsoft Excel at NCA Technical Programming Academy.">
 <meta name="theme-color" content="#0b1220">
 <title>NCA Technical | Programming Academy</title>
@@ -53,25 +53,81 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #83b5
 @media(max-width:850px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.75fr)}.nav button:hover{transform:none}}
 @media(max-width:620px){.hero{grid-template-columns:1fr;gap:22px;padding:22px}.hero-terminal{transform:none;max-width:100%}.terminal-body{font-size:12px}.hero h1{font-size:43px}.brand{font-size:13px}.brand small{font-size:9px}.logo{width:44px;height:44px}.top{height:66px}.courses{grid-template-columns:1fr}.filterbar{gap:6px}.filter-chip{font-size:12px;padding:6px 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero-terminal,.course-track:hover{transform:none}}
+
+/* NCA 2.3 — mobile-first sizing and accessible navigation */
+html{scroll-padding-top:calc(78px + env(safe-area-inset-top,0px));scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom,0px));-webkit-text-size-adjust:100%}
+.app,.layout,.main,aside,.view,.grid,.panel,.hero-copy,.coursepage,.lessonlist,.lessoncontent,.course-controls,#courseCatalog,#courseWorkspace{min-width:0}
+.app,.layout{width:100%;max-width:100%}.layout{max-width:1500px}
+.panel,.hero,.coursepage,.search,.field,.code{max-width:100%}
+.panel h2,.panel h3,.panel p,.lessonitem,.row>.muted,.topicbox,.quizopt,.footer{overflow-wrap:anywhere}
+.nav button{display:flex;align-items:center;gap:11px}.nav-icon{font-size:19px;line-height:1;flex:0 0 auto;width:22px;text-align:center}.nav-short{display:none}
+.mobile-lesson-picker{display:none}
+#courseWorkspace,#lessonContent{scroll-margin-top:8px}
+.code{overflow-x:auto;white-space:pre;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;tab-size:2}
+.lessoncontent ul{padding-left:21px}
+@media(max-width:1150px) and (min-width:851px){.coursepage{grid-template-columns:minmax(170px,220px) minmax(0,1fr)}}
+@media(max-width:850px){
+ .layout{display:block;min-height:0}
+ .top{height:calc(68px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(15px,env(safe-area-inset-right,0px)) 0 max(15px,env(safe-area-inset-left,0px));gap:8px}
+ .brand{min-width:0;flex-shrink:1;gap:10px}.brand>span:last-child{min-width:0;line-height:1.35}
+ .topright{display:flex;white-space:nowrap;font-size:12px}.topright>span:first-child{display:none}
+ aside{max-width:100%;padding:0;border:0;background:none}
+ .nav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:6px max(3px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(3px,env(safe-area-inset-left,0px));border-top:1px solid #31455e;background:#0d1829;box-shadow:0 -8px 28px #0005;overflow:visible}
+ .nav button{min-width:0;min-height:52px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;margin:0 2px;padding:6px 1px;border-radius:9px;white-space:nowrap;text-align:center;font-size:10px;line-height:1.15}
+ .nav-icon{width:auto;font-size:20px;height:21px}.nav-label{display:none}.nav-short{display:block}.nav button.active{box-shadow:inset 0 -2px #53dbbd}.nav button:hover{transform:none}
+ .main{padding:18px max(14px,env(safe-area-inset-right,0px)) 20px max(14px,env(safe-area-inset-left,0px))}
+ .footer{padding:18px 14px calc(86px + env(safe-area-inset-bottom,0px))}
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,.75fr)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .courses{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .coursepage{display:block;margin-top:12px}
+ #courses.course-open #courseCatalog{display:none}
+ #courseWorkspace>.sectionhead{margin-top:0}
+ #courseWorkspace #lessonSearch,#courseWorkspace #lessonList{display:none}
+ .mobile-lesson-picker{display:block;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:12px 0}
+ .mobile-lesson-picker label{display:block;color:#bdcfe1;font-size:13px;font-weight:700;margin-bottom:7px}
+ .mobile-lesson-picker select{min-width:0;width:100%;font-size:16px;line-height:1.4;padding:11px 8px}
+ .btn,.filter-chip,.quizopt{min-height:44px}.search,.field{font-size:16px}
+ .lessoncontent{padding:18px}.lessoncontent h2{font-size:22px;line-height:1.3}
+ .code{padding:13px;font-size:12px;line-height:1.65;max-width:100%}
+ .lessoncontent .toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #completeLesson{grid-column:1/-1;grid-row:1}.lessoncontent .toolbar .btn{padding:11px 8px;font-size:13px}
+ .sectionhead{gap:9px}.sectionhead h2{font-size:20px}
+ .course-track:hover{transform:none}.hero-terminal:hover{transform:none}
+}
+@media(max-width:620px){
+ .top{height:calc(62px + env(safe-area-inset-top,0px))}.logo{width:42px;height:42px}.brand{font-size:13px;letter-spacing:.15px}.brand small{font-size:9px;letter-spacing:.7px}
+ .topright{font-size:11px}
+ .main{padding-top:13px}
+ .hero{grid-template-columns:minmax(0,1fr);padding:20px;gap:18px}.hero h1{font-size:clamp(33px,10vw,45px);letter-spacing:-1.6px}.hero p{font-size:14px;margin:12px 0 18px}
+ .hero-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.hero-actions .btn{width:100%;font-size:14px}
+ .hero-terminal{transform:none}.terminal-body{font-size:11px;white-space:normal;overflow-wrap:anywhere;padding:13px}.terminal-top{font-size:10px}
+ .stats{margin:14px 0 22px}.stat{padding:12px}.stat small{font-size:12px}.stat strong{font-size:25px}
+ .courses{grid-template-columns:minmax(0,1fr)}.course-track{padding:16px}.course-track p{min-height:0;margin-bottom:13px}
+ .course-track .course-action{min-height:44px}.filterbar{gap:7px}.filter-chip{font-size:12px;padding:7px 10px}
+ .lessoncontent{padding:14px}.lessoncontent h2{font-size:21px}.topicbox{padding:12px}
+ .sectionhead h2{font-size:18px}.sectionhead .btn{flex-shrink:0}.view>h1,#courseCatalog>h1{font-size:25px;line-height:1.25;margin:10px 0}
+ #profile .profile-logo{width:54px;height:54px}
+}
+@media(max-width:350px){.brand{font-size:12px}.brand small{font-size:8px}.topright{font-size:10px}.logo{width:38px;height:38px}.nav button{font-size:9px;margin:0 1px}.hero{padding:16px}.main{padding-left:10px;padding-right:10px}.stat{padding:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 </style>
 </head>
 <body><noscript><p style="padding:18px;text-align:center">Please enable JavaScript in your browser to open the courses and track your progress.</p></noscript><div class="app">
 <header class="top"><button class="brand" data-view="dashboard" aria-label="NCA Technical Programming Academy home"><span class="logo" aria-hidden="true"><span class="logo-monogram">NCA</span><span class="logo-circuit"></span></span><span>NCA TECHNICAL<small>PROGRAMMING ACADEMY</small></span></button><div class="topright"><span>● Learning mode</span><span id="headerProgress">0% completed</span></div></header>
 <div class="layout"><aside>
-<div class="navlabel">LEARNING MENU</div><nav class="nav">
-<button class="active" data-view="dashboard">⌂ &nbsp; Dashboard</button><button data-view="courses">▤ &nbsp; Courses</button><button data-view="practice">⌨ &nbsp; Practice & quizzes</button><button data-view="projects">▣ &nbsp; Projects</button><button data-view="progress">◷ &nbsp; My progress</button><button data-view="profile">♙ &nbsp; Profile</button>
-</nav><div class="sidebox"><b>Daily learning goal</b><p>Complete one lesson today.</p><div class="progress"><span id="dailyBar" style="width:0%"></span></div><p id="dailyText">0 / 1 lessons</p></div>
+<div class="navlabel">LEARNING MENU</div><nav class="nav" aria-label="Main navigation"><button class="active" aria-current="page" data-view="dashboard" aria-label="Dashboard"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Dashboard</span><span class="nav-short" aria-hidden="true">Home</span></button><button data-view="courses" aria-label="Courses"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Courses</span><span class="nav-short" aria-hidden="true">Courses</span></button><button data-view="practice" aria-label="Practice &amp; quizzes"><span class="nav-icon" aria-hidden="true">⌨</span><span class="nav-label">Practice &amp; quizzes</span><span class="nav-short" aria-hidden="true">Quiz</span></button><button data-view="projects" aria-label="Projects"><span class="nav-icon" aria-hidden="true">▣</span><span class="nav-label">Projects</span><span class="nav-short" aria-hidden="true">Projects</span></button><button data-view="progress" aria-label="My progress"><span class="nav-icon" aria-hidden="true">◷</span><span class="nav-label">My progress</span><span class="nav-short" aria-hidden="true">Progress</span></button><button data-view="profile" aria-label="Profile"><span class="nav-icon" aria-hidden="true">♙</span><span class="nav-label">Profile</span><span class="nav-short" aria-hidden="true">Profile</span></button></nav><div class="sidebox"><b>Daily learning goal</b><p>Complete one lesson today.</p><div class="progress"><span id="dailyBar" style="width:0%"></span></div><p id="dailyText">0 / 1 lessons</p></div>
 </aside><main class="main">
 <section class="view active" id="dashboard"><div class="hero"><div class="hero-copy"><div class="eyebrow">WELCOME TO NCA TECHNICAL</div><h1>Learn. Code.<br><span class="hero-gradient">Build.</span></h1><p>Explore programming, web development, AI and Microsoft Excel with practical lessons, quizzes and projects.</p><div class="hero-actions"><button class="btn" id="heroResume" data-open-course="C">Start learning →</button><button class="btn secondary" data-view="courses">Browse courses</button></div></div><div class="hero-terminal" aria-hidden="true"><div class="terminal-top"><span class="terminal-dots"><i></i><i></i><i></i></span><span>nca • learning.js</span></div><div class="terminal-body"><div><span class="terminal-purple">const</span> skills = [</div><div class="terminal-indent"><span class="terminal-green">"Code", "AI", "Excel"</span></div><div>];</div><div class="terminal-spacer"></div><div>skills.<span class="terminal-blue">forEach</span>(learn);</div><div class="terminal-spacer"></div><div class="terminal-green">✓ Ready to learn<span class="terminal-cursor"></span></div></div></div></div>
 <div class="grid stats"><div class="panel stat"><small>Available courses</small><strong>11</strong></div><div class="panel stat"><small>Lessons completed</small><strong id="statDone">0</strong></div><div class="panel stat"><small>Quiz attempts</small><strong id="statAttempts">0</strong></div><div class="panel stat"><small>Quiz accuracy</small><strong id="statAccuracy">0%</strong></div></div>
 <div class="row sectionhead"><h2>Explore learning tracks</h2><button class="btn secondary small" data-view="courses">All courses →</button></div><div class="grid courses" id="dashboardCourses"></div>
 <div class="panel" style="padding:19px;margin-top:17px"><div class="eyebrow">KEEP LEARNING</div><h3>Build your programming foundation</h3><p class="muted">Study a lesson, practice the example, and complete the exercise before moving forward.</p><button class="btn" id="continueLearning" data-open-course="C">Continue with C Programming</button></div>
 </section>
-<section class="view" id="courses"><div class="eyebrow">STRUCTURED CURRICULUM</div><h1>Programming courses</h1><p class="muted">Choose a course. Each track contains 20 beginner, intermediate and advanced lessons.</p><div class="course-controls"><input class="search" id="courseSearch" type="search" aria-label="Search courses" placeholder="Search courses, e.g. Python, Excel or AI"><div class="filterbar" role="group" aria-label="Filter courses"><button class="filter-chip active" data-category="all" aria-pressed="true">All courses</button><button class="filter-chip" data-category="programming" aria-pressed="false">Programming</button><button class="filter-chip" data-category="web" aria-pressed="false">Web development</button><button class="filter-chip" data-category="ai" aria-pressed="false">AI</button><button class="filter-chip" data-category="office" aria-pressed="false">Excel</button></div><p class="muted result-count" id="courseCount" aria-live="polite"></p></div><div class="grid courses" id="courseCards"></div><p id="courseEmpty" class="muted hidden">No matching courses. Try another search.</p><div id="courseWorkspace" class="hidden"></div></section>
+<section class="view" id="courses"><div id="courseCatalog"><div class="eyebrow">STRUCTURED CURRICULUM</div><h1>Programming courses</h1><p class="muted">Choose a course. Each track contains 20 beginner, intermediate and advanced lessons.</p><div class="course-controls"><input class="search" id="courseSearch" type="search" aria-label="Search courses" placeholder="Search courses, e.g. Python, Excel or AI"><div class="filterbar" role="group" aria-label="Filter courses"><button class="filter-chip active" data-category="all" aria-pressed="true">All courses</button><button class="filter-chip" data-category="programming" aria-pressed="false">Programming</button><button class="filter-chip" data-category="web" aria-pressed="false">Web development</button><button class="filter-chip" data-category="ai" aria-pressed="false">AI</button><button class="filter-chip" data-category="office" aria-pressed="false">Excel</button></div><p class="muted result-count" id="courseCount" aria-live="polite"></p></div><div class="grid courses" id="courseCards"></div><p id="courseEmpty" class="muted hidden">No matching courses. Try another search.</p></div><div id="courseWorkspace" class="hidden"></div></section>
 <section class="view" id="practice"><div class="eyebrow">TEST YOUR KNOWLEDGE</div><h1>Practice & quizzes</h1><p class="muted">Practice concepts from programming, web development, AI prompting and Excel.</p><div class="panel" style="padding:22px;margin-top:18px"><div class="row"><b id="quizCounter">Question 1</b><span class="muted" id="quizScore">Score: 0</span></div><div class="progress" style="margin:12px 0"><span id="quizBar" style="width:0%"></span></div><h3 id="quizQuestion"></h3><div id="quizOptions"></div><p id="quizFeedback" class="muted"></p><div class="toolbar"><button class="btn" id="quizNext" disabled>Next question →</button><button class="btn secondary" id="quizRestart">Restart quiz</button></div></div></section>
 <section class="view" id="projects"><div class="eyebrow">BUILD YOUR PORTFOLIO</div><h1>Programming projects</h1><p class="muted">Use these projects to apply what you learn.</p><div class="grid courses" id="projectCards"></div></section>
 <section class="view" id="progress"><div class="eyebrow">YOUR LEARNING JOURNEY</div><h1>My progress</h1><div class="grid stats"><div class="panel stat"><small>Lessons completed</small><strong id="progressDone">0</strong></div><div class="panel stat"><small>Total lessons</small><strong id="progressTotal">220</strong></div><div class="panel stat"><small>Course completion</small><strong id="progressPct">0%</strong></div><div class="panel stat"><small>Quiz accuracy</small><strong id="progressAccuracy">0%</strong></div></div><div class="panel" style="padding:20px"><h3>Course-wise progress</h3><div id="courseProgress"></div></div><div class="toolbar"><button class="btn secondary" id="exportProgress">Export progress JSON</button><button class="btn secondary" id="resetProgress">Reset learning progress</button></div></section>
-<section class="view" id="profile"><div class="eyebrow">CREATOR & PLATFORM</div><h1>Profile</h1><div class="panel" style="padding:22px;margin-top:17px"><div class="row"><div style="display:flex;gap:14px;align-items:center"><span class="logo profile-logo" aria-hidden="true"><span class="logo-monogram">NCA</span><span class="logo-circuit"></span></span><div><h2 style="margin:0">Nil Chan Alom</h2><div class="muted">Founder / Creator · NCA Technical</div></div></div><span class="eyebrow">CREATOR</span></div><p class="muted">NCA Technical Programming Academy helps learners build skills in C, C++, C#, HTML, CSS, JavaScript, Java, Python, .NET, AI prompt engineering and Advanced Excel.</p><a href="https://codernil0.github.io/ncatechnical/" target="_blank" rel="noopener">Visit official profile ↗</a></div><div class="panel" style="padding:22px;margin-top:15px"><h3>About the academy</h3><p class="muted">Learn programming, web development, AI prompting and Excel skills through examples, practice tasks, quizzes and projects. Course progress is saved in this browser.</p><p class="muted">Version 2.2 · NCA Technical</p></div></section>
+<section class="view" id="profile"><div class="eyebrow">CREATOR & PLATFORM</div><h1>Profile</h1><div class="panel" style="padding:22px;margin-top:17px"><div class="row"><div style="display:flex;gap:14px;align-items:center"><span class="logo profile-logo" aria-hidden="true"><span class="logo-monogram">NCA</span><span class="logo-circuit"></span></span><div><h2 style="margin:0">Nil Chan Alom</h2><div class="muted">Founder / Creator · NCA Technical</div></div></div><span class="eyebrow">CREATOR</span></div><p class="muted">NCA Technical Programming Academy helps learners build skills in C, C++, C#, HTML, CSS, JavaScript, Java, Python, .NET, AI prompt engineering and Advanced Excel.</p><a href="https://codernil0.github.io/ncatechnical/" target="_blank" rel="noopener">Visit official profile ↗</a></div><div class="panel" style="padding:22px;margin-top:15px"><h3>About the academy</h3><p class="muted">Learn programming, web development, AI prompting and Excel skills through examples, practice tasks, quizzes and projects. Course progress is saved in this browser.</p><p class="muted">Version 2.3 · NCA Technical</p></div></section>
 </main></div><footer class="footer">© 2026 NCA Technical · Programming Academy · Created by Nil Chan Alom · <a href="https://codernil0.github.io/ncatechnical/" target="_blank" rel="noopener">Official profile</a></footer></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -250,17 +306,21 @@ function filterCards(){const q=$("#courseSearch").value.trim().toLowerCase();con
 function drawCards(){$("#dashboardCourses").innerHTML=Object.keys(courseInfo).map(card).join("");filterCards()}
 $("#courseSearch").addEventListener("input",filterCards);
 document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.category;document.querySelectorAll("[data-category]").forEach(chip=>{chip.classList.toggle("active",chip===b);chip.setAttribute("aria-pressed",String(chip===b))});filterCards()}));
-function openView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll(".nav [data-view]").forEach(b=>{b.classList.toggle("active",b.dataset.view===name);if(b.dataset.view===name)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});if(name==="progress")updateStats();window.scrollTo({top:0,behavior:"smooth"})}
-function openCourse(k){if(!Object.hasOwn(courseInfo,k))return;currentLang=k;const first=rawTopics[k].findIndex((_,i)=>!progress[k].includes(i));currentLesson=first<0?0:first;session.lastCourse=k;save();refreshResume();openView("courses");$("#courseWorkspace").classList.remove("hidden");renderCourse();$("#courseWorkspace").scrollIntoView({behavior:"smooth",block:"start"})}
+function openView(name){if(name==="courses")closeCourse(false);document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll(".nav [data-view]").forEach(b=>{b.classList.toggle("active",b.dataset.view===name);if(b.dataset.view===name)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});if(name==="progress")updateStats();window.scrollTo({top:0,behavior:"smooth"})}
+function openCourse(k){if(!Object.hasOwn(courseInfo,k))return;currentLang=k;const first=rawTopics[k].findIndex((_,i)=>!progress[k].includes(i));currentLesson=first<0?0:first;session.lastCourse=k;save();refreshResume();openView("courses");$("#courses").classList.add("course-open");$("#courseWorkspace").classList.remove("hidden");renderCourse();$("#courseWorkspace").scrollIntoView({behavior:"smooth",block:"start"})}
+function closeCourse(scroll=true){$("#courses").classList.remove("course-open");$("#courseWorkspace").classList.add("hidden");if(scroll)window.scrollTo({top:0,behavior:"smooth"})}
+function scrollLessonOnMobile(){if(window.matchMedia&&window.matchMedia("(max-width: 850px)").matches)$("#lessonContent").scrollIntoView({behavior:"smooth",block:"start"})}
 function renderCourse(){
  let k=currentLang,topics=rawTopics[k],c=courseInfo[k];
- $("#courseWorkspace").innerHTML=`<div class="row sectionhead"><div><div class="eyebrow">COURSE CURRICULUM</div><h2>${c.title}</h2><p class="muted">${c.desc}</p></div><button class="btn secondary small" id="closeCourse">Close course</button></div><input class="search" id="lessonSearch" placeholder="Search this course's lessons..."><div class="coursepage"><div class="panel lessonlist" id="lessonList"></div><article class="panel lessoncontent" id="lessonContent"></article></div>`;
- $("#closeCourse").onclick=()=>$("#courseWorkspace").classList.add("hidden");
+ $("#courseWorkspace").innerHTML=`<div class="row sectionhead"><div><div class="eyebrow">COURSE CURRICULUM</div><h2>${c.title}</h2><p class="muted">${c.desc}</p></div><button class="btn secondary small" id="closeCourse">← All courses</button></div><div class="mobile-lesson-picker"><label for="mobileLessonSelect">Choose lesson</label><select class="field" id="mobileLessonSelect" aria-label="Choose lesson"></select></div><input class="search" id="lessonSearch" placeholder="Search this course's lessons..."><div class="coursepage"><div class="panel lessonlist" id="lessonList"></div><article class="panel lessoncontent" id="lessonContent"></article></div>`;
+ $("#closeCourse").onclick=()=>closeCourse();
+ $("#mobileLessonSelect").onchange=e=>{currentLesson=Number(e.target.value);renderLessonList();renderLesson();scrollLessonOnMobile()};
  $("#lessonSearch").oninput=renderLessonList;
  renderLessonList();renderLesson();
 }
 function renderLessonList(){
  let q=$("#lessonSearch").value.toLowerCase();
+ const select=$("#mobileLessonSelect");select.innerHTML=rawTopics[currentLang].map((t,i)=>`<option value="${i}">${String(i+1).padStart(2,"0")}. ${progress[currentLang].includes(i)?"✓ ":""}${t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</option>`).join("");select.value=String(currentLesson);
  $("#lessonList").innerHTML=rawTopics[currentLang].map((t,i)=>({t,i})).filter(x=>x.t.toLowerCase().includes(q)).map(({t,i})=>`<button class="lessonitem ${i===currentLesson?'selected':''}" data-lesson="${i}"><small>LESSON ${String(i+1).padStart(2,"0")} · ${i<6?"BEGINNER":i<14?"INTERMEDIATE":"ADVANCED"}</small>${progress[currentLang].includes(i)?"✓ ":""}${t}</button>`).join("")||'<p class="muted">No matching lessons.</p>';
 }
 function renderLesson(){
@@ -268,8 +328,8 @@ function renderLesson(){
  $("#lessonContent").innerHTML=`<div class="eyebrow">LESSON ${String(currentLesson+1).padStart(2,"0")} OF 20</div><h2>${d.title}</h2><p>${d.desc}</p><div class="topicbox"><b>What you will learn</b><ul>${d.points.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="row"><b>${d.label}</b><button class="btn secondary small" id="copyCode">Copy</button></div><pre class="code" id="lessonCode"></pre><div class="topicbox"><b>Practice exercise</b><p>${d.task}</p></div><div class="toolbar"><button class="btn secondary" id="prevLesson" ${currentLesson===0?"disabled":""}>← Previous</button><button class="btn" id="completeLesson">${done?"Completed ✓":"Mark as completed ✓"}</button><button class="btn secondary" id="nextLesson" ${currentLesson===19?"disabled":""}>Next lesson →</button></div><p class="muted" style="font-size:12px">${currentLang==="EXCEL"?"Try these examples in Microsoft Excel; newer functions may require Microsoft 365 or a recent Excel version.":currentLang==="PROMPTS"?"Use an AI tool to test the prompt. Verify its output and never share confidential data.":"Examples are educational; run and test them in a suitable development environment."}</p>`;
  $("#lessonCode").textContent=d.code;
  $("#copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(d.code);$("#copyCode").textContent="Copied ✓"}catch(e){$("#copyCode").textContent="Select code to copy"}};
- $("#prevLesson").onclick=()=>{currentLesson--;renderLessonList();renderLesson()};
- $("#nextLesson").onclick=()=>{currentLesson++;renderLessonList();renderLesson()};
+ $("#prevLesson").onclick=()=>{currentLesson--;renderLessonList();renderLesson();scrollLessonOnMobile()};
+ $("#nextLesson").onclick=()=>{currentLesson++;renderLessonList();renderLesson();scrollLessonOnMobile()};
  $("#completeLesson").onclick=()=>{if(!done){progress[currentLang].push(currentLesson);session.day=today()}save();renderLessonList();renderLesson();updateStats();drawCards()};
 }
 document.addEventListener("click",e=>{let v=e.target.closest("[data-view]");if(v)openView(v.dataset.view);let c=e.target.closest("[data-open-course]");if(c)openCourse(c.dataset.openCourse);let l=e.target.closest("[data-lesson]");if(l){currentLesson=+l.dataset.lesson;renderLessonList();renderLesson()}});
